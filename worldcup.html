@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis de Riesgos para Patrocinadores: FIFA World Cup 2026 México</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 500px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 500px;
+            }
+        }
+        .flow-arrow {
+            font-size: 2rem;
+            line-height: 1;
+            color: #3EC1D3;
+        }
+        .kpi-card {
+            background-color: #004AAD;
+            color: white;
+        }
+        .quadrant-label {
+            position: absolute;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #90a4ae;
+            text-transform: uppercase;
+        }
+        .quadrant-top-left { top: 1rem; left: 1rem; }
+        .quadrant-top-right { top: 1rem; right: 1rem; text-align: right;}
+        .quadrant-bottom-left { bottom: 2.5rem; left: 1rem; }
+        .quadrant-bottom-right { bottom: 2.5rem; right: 1rem; text-align: right;}
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <header class="bg-white shadow-md p-6 md:p-8">
+        <div class="max-w-6xl mx-auto">
+            <h1 class="text-3xl md:text-5xl font-extrabold text-[#004AAD] mb-2">Horizonte de Crisis: FIFA 2026 México</h1>
+            <p class="text-lg text-gray-600">Un análisis de riesgos para patrocinadores sobre los desafíos operativos, de seguridad y ESG en las sedes mexicanas.</p>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto p-4 md:p-8">
+        
+        <section id="quadrant" class="mb-12">
+            <div class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                <h2 class="text-2xl md:text-3xl font-bold mb-2 text-center">Mapa de Riesgos Estratégicos</h2>
+                <p class="text-center text-gray-600 mb-6 max-w-3xl mx-auto">Este cuadrante, inspirado en metodologías de consultoría (BCG/McKinsey), posiciona los riesgos clave según su probabilidad e impacto. Los círculos más grandes indican mayor interconexión y complejidad. Los riesgos en el cuadrante superior derecho demandan atención inmediata.</p>
+                <div class="relative chart-container">
+                    <canvas id="riskQuadrantChart"></canvas>
+                    <div class="quadrant-label quadrant-top-right">
+                        <span class="text-[#004AAD] font-bold">PRIORIDAD CRÍTICA</span><br>Gestionar Activamente
+                    </div>
+                    <div class="quadrant-label quadrant-top-left">
+                        <span class="text-[#0079C1] font-bold">ALTA EXPOSICIÓN</span><br>Preparar Contingencias
+                    </div>
+                    <div class="quadrant-label quadrant-bottom-left">
+                        <span class="text-[#3EC1D3] font-bold">RIESGOS LATENTES</span><br>Vigilar y Monitorear
+                    </div>
+                    <div class="quadrant-label quadrant-bottom-right">
+                        <span class="text-[#66D2D6] font-bold">AMENAZAS ESPECÍFICAS</span><br>Mitigar Selectivamente
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="key-risks" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+            <div class="lg:col-span-3 bg-white rounded-lg shadow-lg p-6 md:p-8">
+                <h2 class="text-2xl md:text-3xl font-bold text-[#004AAD] mb-4 text-center">Análisis de Vectores de Crisis de Prioridad Crítica</h2>
+                <p class="text-center text-gray-600 mb-8 max-w-4xl mx-auto">Los riesgos con mayor probabilidad e impacto convergen en dos áreas principales: la tensión socio-ambiental, catalizada por la crisis del agua, y las sofisticadas amenazas de seguridad del crimen organizado.</p>
+            </div>
+            
+            <div class="lg:col-span-2 bg-white rounded-lg shadow-lg p-6">
+                <h3 class="text-xl font-bold mb-2">Crisis del Agua: El Talón de Aquiles Reputacional</h3>
+                <p class="text-gray-600 mb-4">La escasez sistémica de agua en México es el riesgo más volátil. Patrocinadores del sector de bebidas como Coca-Cola enfrentan una vulnerabilidad extrema, ya que la percepción de sobreexplotación de acuíferos puede detonar protestas masivas y un daño de marca severo, especialmente en un contexto de sequía.</p>
+                <div class="chart-container h-64 md:h-80">
+                    <canvas id="waterStressChart"></canvas>
+                </div>
+                 <p class="text-center text-xs text-gray-500 mt-2">Nivel de estrés hídrico en las regiones sede.</p>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h3 class="text-xl font-bold mb-2">La Evolución del Crimen Organizado</h3>
+                <p class="text-gray-600 mb-4">Los cárteles han diversificado sus operaciones más allá de la violencia tradicional, representando un riesgo sigiloso y directo para las operaciones de los patrocinadores a través de la extorsión, el fraude y la infiltración de la cadena logística.</p>
+                <div class="space-y-4">
+                    <div class="text-center font-bold p-3 bg-red-100 text-red-800 rounded-md">Crimen Organizado Transnacional (CJNG, Cártel del Golfo)</div>
+                    <div class="flex justify-center"><span class="flow-arrow">&darr;</span></div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="text-center p-3 border-2 border-dashed border-gray-300 rounded-md">Extorsión<br><span class="font-bold">"Cobro de Piso"</span></div>
+                        <div class="text-center p-3 border-2 border-dashed border-gray-300 rounded-md">Fraude Cibernético y <br><span class="font-bold">Ransomware</span></div>
+                        <div class="sm:col-span-2 text-center p-3 border-2 border-dashed border-gray-300 rounded-md">Infiltración de la Cadena de Suministro y Logística</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="infrastructure-labor" class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+             <div class="bg-white rounded-lg shadow-lg p-6">
+                <h3 class="text-xl font-bold mb-4">Fallas de Infraestructura y Logística</h3>
+                <p class="text-gray-600 mb-4">Retrasos en la renovación del Estadio Azteca y desafíos de movilidad urbana, agravados por recortes presupuestarios, crean un riesgo tangible de colapso logístico. La percepción de una "infraestructura de apartheid" para turistas podría encender el descontento social.</p>
+                <ul class="space-y-3">
+                    <li class="flex items-start"><span class="text-2xl mr-3 text-[#0079C1]">&#9873;</span><span><span class="font-bold">Conflicto Legal:</span> Disputa por palcos en el Estadio Azteca desafía la autoridad de la FIFA.</span></li>
+                    <li class="flex items-start"><span class="text-2xl mr-3 text-[#0079C1]">&#128652;</span><span><span class="font-bold">Movilidad Urbana:</span> Riesgo de "Corredores FIFA" percibidos como segregación, exacerbando tensiones por gentrificación.</span></li>
+                    <li class="flex items-start"><span class="text-2xl mr-3 text-[#0079C1]">&#128184;</span><span><span class="font-bold">Recorte Presupuestal:</span> Caída del 33.5% en inversión federal en infraestructura pone en duda la finalización de obras.</span></li>
+                </ul>
+            </div>
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h3 class="text-xl font-bold mb-4">El Fantasma de Qatar: Derechos Laborales</h3>
+                <p class="text-gray-600 mb-4">Bajo el precedente de Qatar 2022, las cadenas de suministro en México serán objeto de escrutinio intenso. Las nuevas leyes laborales y el T-MEC empoderan a los sindicatos, elevando el riesgo de que disputas locales escalen a conflictos transnacionales, afectando a marcas como Adidas y The Home Depot.</p>
+                <div class="kpi-card text-center rounded-lg p-4">
+                    <div class="text-sm font-semibold uppercase tracking-wider">Mecanismo de Respuesta Rápida</div>
+                    <div class="text-3xl font-black mt-1">T-MEC</div>
+                    <div class="text-xs mt-1">Convierte disputas laborales locales en potenciales conflictos diplomáticos.</div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="sponsor-vulnerability" class="mb-12">
+            <div class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                <h2 class="text-2xl md:text-3xl font-bold mb-2 text-center">Matriz de Vulnerabilidad de Patrocinadores</h2>
+                <p class="text-center text-gray-600 mb-6 max-w-3xl mx-auto">No todos los patrocinadores enfrentan el mismo nivel de riesgo. La contradicción entre el discurso público ESG de una marca y su realidad operativa en México determina su vulnerabilidad a una crisis reputacional.</p>
+                <div class="chart-container h-80 md:h-[450px]">
+                    <canvas id="sponsorVulnerabilityChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#004AAD] text-white mt-8 p-6">
+        <div class="max-w-6xl mx-auto text-center">
+            <h3 class="text-xl font-bold mb-2">Recomendaciones Estratégicas Clave</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm mt-4">
+                <div class="bg-white/20 p-4 rounded-lg">
+                    <p class="font-bold">ESG Proactivo</p>
+                    <p>Invertir en proyectos hídricos y auditorías transparentes para convertir vulnerabilidades en liderazgo.</p>
+                </div>
+                <div class="bg-white/20 p-4 rounded-lg">
+                    <p class="font-bold">Inteligencia de Riesgos</p>
+                    <p>Establecer monitoreo local en tiempo real para anticipar amenazas antes de que escalen.</p>
+                </div>
+                 <div class="bg-white/20 p-4 rounded-lg">
+                    <p class="font-bold">Comunicación de Crisis</p>
+                    <p>Desarrollar un "libro de jugadas" con escenarios y mensajes pre-aprobados para una respuesta rápida y coordinada.</p>
+                </div>
+            </div>
+            <p class="text-xs mt-6 opacity-70">Este análisis es una herramienta de prospectiva basada en información pública y no constituye una predicción definitiva. FIFA World Cup 2026 es una marca registrada de la FIFA.</p>
+        </div>
+    </footer>
+
+    <script>
+        const chartColors = {
+            blue1: '#004AAD',
+            blue2: '#0079C1',
+            blue3: '#3EC1D3',
+            blue4: '#66D2D6',
+            red: '#E53E3E',
+            amber: '#D97706',
+            gray: '#A0AEC0'
+        };
+
+        const quadrantLinePlugin = {
+            id: 'quadrantLine',
+            beforeDraw: chart => {
+                const {ctx, chartArea: {left, top, right, bottom}, scales: {x, y}} = chart;
+                ctx.save();
+                ctx.strokeStyle = '#e2e8f0';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(x.getPixelForValue(5), top);
+                ctx.lineTo(x.getPixelForValue(5), bottom);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.moveTo(left, y.getPixelForValue(5));
+                ctx.lineTo(right, y.getPixelForValue(5));
+                ctx.stroke();
+                ctx.restore();
+            }
+        };
+
+        function wrapLabel(label, maxWidth) {
+            if (typeof label !== 'string' || label.length <= maxWidth) {
+                return label;
+            }
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            for (const word of words) {
+                if ((currentLine + ' ' + word).trim().length > maxWidth && currentLine.length > 0) {
+                    lines.push(currentLine);
+                    currentLine = word;
+                } else {
+                    currentLine = (currentLine + ' ' + word).trim();
+                }
+            }
+            if (currentLine.length > 0) {
+                lines.push(currentLine);
+            }
+            return lines;
+        }
+        
+        const defaultTooltip = {
+            enabled: true,
+            backgroundColor: 'rgba(0, 0, 0, 0.8)',
+            titleFont: {
+                size: 14,
+                weight: 'bold'
+            },
+            bodyFont: {
+                size: 12
+            },
+            padding: 10,
+            cornerRadius: 4,
+            displayColors: false,
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    return Array.isArray(label) ? label.join(' ') : label;
+                },
+                label: function(context) {
+                    let impact = context.raw.y;
+                    let probability = context.raw.x;
+                    return [`Impacto: ${impact}/10`, `Probabilidad: ${probability}/10`];
+                }
+            }
+        };
+
+        window.onload = function() {
+            createRiskQuadrantChart();
+            createWaterStressChart();
+            createSponsorVulnerabilityChart();
+        };
+
+        function createRiskQuadrantChart() {
+            const ctx = document.getElementById('riskQuadrantChart').getContext('2d');
+            const data = {
+                labels: [
+                    wrapLabel('Conflictos Socio-Ambientales (Agua, Gentrificación)', 16),
+                    wrapLabel('Amenazas de Seguridad (Extorsión, Ciber-crimen)', 16),
+                    wrapLabel('Fallos de Infraestructura y Logística', 16),
+                    wrapLabel('Vulnerabilidades en Cadena de Suministro (Laboral)', 16),
+                    wrapLabel('Marketing de Emboscada (Nacionalista)', 16),
+                    wrapLabel('Contagio Reputacional (Crisis de Socio)', 16),
+                ],
+                datasets: [{
+                    label: 'Riesgos',
+                    data: [
+                        { x: 9, y: 9.2, r: 25, label: 'Conflictos Socio-Ambientales (Agua, Gentrificación)' },
+                        { x: 8, y: 8.5, r: 20, label: 'Amenazas de Seguridad (Extorsión, Ciber-crimen)' },
+                        { x: 7.5, y: 6.5, r: 15, label: 'Fallos de Infraestructura y Logística' },
+                        { x: 6.5, y: 7.5, r: 18, label: 'Vulnerabilidades en Cadena de Suministro (Laboral)' },
+                        { x: 7, y: 4, r: 10, label: 'Marketing de Emboscada (Nacionalista)' },
+                        { x: 4, y: 8, r: 12, label: 'Contagio Reputacional (Crisis de Socio)' }
+                    ],
+                    backgroundColor: [
+                        chartColors.red, 
+                        chartColors.red,
+                        chartColors.amber,
+                        chartColors.amber,
+                        chartColors.blue3,
+                        chartColors.blue2,
+                    ],
+                    borderColor: 'white',
+                    borderWidth: 2,
+                    hoverBackgroundColor: 'rgba(0,0,0,0.5)'
+                }]
+            };
+
+            new Chart(ctx, {
+                type: 'bubble',
+                data: data,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            min: 0,
+                            max: 10,
+                            title: { display: true, text: 'Probabilidad de Ocurrencia →', font: {size: 12, weight: '600'}},
+                            grid: { display: false }
+                        },
+                        y: {
+                            min: 0,
+                            max: 10,
+                            title: { display: true, text: 'Impacto en Patrocinadores →', font: {size: 12, weight: '600'}},
+                            grid: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: defaultTooltip,
+                        quadrantLine: {}
+                    },
+                    layout: {
+                        padding: {
+                            top: 30, right: 30, bottom: 30, left: 30
+                        }
+                    }
+                },
+                plugins: [quadrantLinePlugin]
+            });
+        }
+        
+        function createWaterStressChart() {
+            const ctx = document.getElementById('waterStressChart').getContext('2d');
+            const data = {
+                labels: ['Alto Estrés Hídrico', 'Estrés Moderado/Bajo'],
+                datasets: [{
+                    data: [76, 24],
+                    backgroundColor: [chartColors.red, chartColors.blue3],
+                    borderColor: 'white',
+                    borderWidth: 4,
+                    hoverOffset: 4
+                }]
+            };
+
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: data,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '70%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 20,
+                                usePointStyle: true,
+                                pointStyle: 'rectRounded'
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                title: function(tooltipItems) { return tooltipItems[0].label; },
+                                label: function(context) { return `${context.raw}%`; }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function createSponsorVulnerabilityChart() {
+            const ctx = document.getElementById('sponsorVulnerabilityChart').getContext('2d');
+            const data = {
+                labels: [
+                    wrapLabel('Coca-Cola (Bebidas)', 16), 
+                    wrapLabel('Aramco (Energía)', 16),
+                    wrapLabel('Adidas (Textil/Retail)', 16),
+                    wrapLabel('Bank of America (Finanzas)', 16),
+                    wrapLabel('The Home Depot (Retail)', 16),
+                ],
+                datasets: [{
+                    label: 'Nivel de Riesgo de Contradicción Reputacional',
+                    data: [9, 8.8, 7.5, 6, 6.5],
+                    backgroundColor: [
+                        chartColors.red,
+                        chartColors.red,
+                        chartColors.amber,
+                        chartColors.blue3,
+                        chartColors.blue3,
+                    ],
+                    borderColor: chartColors.blue1,
+                    borderWidth: 1,
+                    borderRadius: 4
+                }]
+            };
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: data,
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 10,
+                            title: {
+                                display: true,
+                                text: 'Nivel de Riesgo (10 = Máximo)'
+                            }
+                        },
+                        y: {
+                            ticks: {
+                                font: {
+                                    size: 12
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                title: function(tooltipItems) {
+                                    const label = tooltipItems[0].label;
+                                    return Array.isArray(label) ? label.join(' ') : label;
+                                },
+                                label: function(context) {
+                                    return ` Nivel de Riesgo: ${context.raw}`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
